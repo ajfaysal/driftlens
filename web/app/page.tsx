@@ -76,7 +76,7 @@ export default function Page() {
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-3xl font-bold text-slate-900">DriftLens</h1>
           <span className="rounded-full border border-blue-300 bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-800">Forge app · rovo:mcp</span>
-          <span className="rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-600">Codegeist 2026 · Apps for Software Teams</span>
+          <span className="rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-600">Read-only · No LLM · Deterministic</span>
         </div>
         <p className="mt-2 text-slate-600">
           Sprint drift, stale work &amp; focus guard for Jira — exposed as MCP tools any agent can call. Demo data: Falcon
@@ -217,7 +217,7 @@ export default function Page() {
         </>
       )}
       <footer className="mt-8 text-xs text-slate-400">
-        DriftLens · Codegeist 2026 · All numbers come from the deterministic engine in core/ — nothing is invented. Sample sprint: Falcon Sprint 24.
+        DriftLens · All numbers come from the deterministic engine in core/ — nothing is invented. Sample sprint: Falcon Sprint 24.
       </footer>
     </main>
   );

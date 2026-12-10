@@ -5,7 +5,7 @@ captions burned in). Assembled from real screenshots of the live demo studio
 at localhost:3300 on 2026-12-10 — not a continuous screen recording. The
 Forge Jira UI is shown as code (manifest + UI Kit components), not as a
 running Jira install, because deployment needs the owner's Atlassian account
-(see README / SUBMISSION.md — this is stated in the video's end card and in
+(see README — this is stated in the video's end card and in
 the narration only by omission; the video never claims a live Jira install).
 
 ## Shots

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "DriftLens — Jira sprint drift, stale work & focus guard",
-  description: "DriftLens is a Forge app that exposes Jira sprint analysis as MCP tools for any agent. Codegeist 2026.",
+  description: "DriftLens is a Forge app that exposes Jira sprint analysis as MCP tools for any agent.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

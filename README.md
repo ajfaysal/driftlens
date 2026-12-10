@@ -1,7 +1,5 @@
 # DriftLens — Jira sprint drift, stale work & focus guard, as MCP tools
 
-**Codegeist 2026 · Category: Apps for Software Teams · Bonus target: Best app with Atlassian MCP ($1,500, 6 winners)**
-
 DriftLens answers one question for a software team: **is this sprint actually going to ship?**
 It is a Forge app that analyses a Jira sprint with four deterministic, read-only
 tools — and exposes those same tools as an MCP server (`rovo:mcp`) so any agent
@@ -85,10 +83,8 @@ forge login && forge register  # assigns app.id (placeholder in manifest.yml)
 forge deploy && forge install  # install on a free Jira developer site
 ```
 
-Full checklist, including the installation-link steps for judges:
-[`docs/FORGE_SETUP.md`](docs/FORGE_SETUP.md). Submission package:
-[`SUBMISSION.md`](SUBMISSION.md). Test results: [`docs/TEST_RESULTS.md`](docs/TEST_RESULTS.md).
-Prize verification record: [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
+Setup guide: [`docs/FORGE_SETUP.md`](docs/FORGE_SETUP.md). Test results:
+[`docs/TEST_RESULTS.md`](docs/TEST_RESULTS.md).
 
 ## Honest limitations
 
