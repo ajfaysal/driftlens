@@ -1,0 +1,12 @@
+node_modules/
+.next/
+dist/
+*.log
+web/video/seg*.mp4
+web/video/video-only.mp4
+web/video/sil.mp3
+web/video/join-list.txt
+web/video/vlist.txt
+web/video/narration-full.mp3
+.env
+.env.local

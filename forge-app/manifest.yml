@@ -1,0 +1,153 @@
+# DriftLens — Forge app manifest (Codegeist 2026)
+# Category: Apps for Software Teams
+# Bonus target: Best app with Atlassian MCP (rovo:mcp) + open-source skill.md
+#
+# Deploy (human step — needs a free Atlassian developer account):
+#   cd forge-app && npm run sync-core && forge login && forge register
+#   forge deploy && forge install   # then create the installation link
+#   See docs/FORGE_SETUP.md for the full checklist.
+# NOTE: app.id is assigned by `forge register`; it is intentionally absent here.
+
+app:
+  # app.id is assigned by `forge register` (see docs/FORGE_SETUP.md).
+  # Placeholder below so the manifest validates offline; never submit with it.
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs24.x
+  # NOTE: the official rovo:mcp docs require `app.rovo` discovery metadata
+  # (tag/description/keywords) for deployments on/after 2027-01-05, but
+  # Forge CLI 13.5.0's validator rejects it today. Deployment for Codegeist
+  # happens before 2026-12-22, so it is omitted here; re-add it from
+  # docs/FORGE_SETUP.md if deploying on/after 2027-01-05:
+  #   rovo:
+  #     tag: drift
+  #     description: Catch sprint drift, stale work and overload in Jira — as MCP tools for any agent.
+  #     keywords: [sprint-drift, stale-work, focus]
+  name: DriftLens
+
+modules:
+  # --- MCP server: the bonus-track module. One rovo:mcp per app (max). ---
+  rovo:mcp:
+    - key: driftlens-mcp
+      name: DriftLens MCP
+      tools:
+        - sprint-drift-report
+        - stale-work-audit
+        - focus-overload-check
+        - ship-readiness-brief
+
+  # --- Reusable agent skill for third-party MCP clients (Claude Code, Cursor). ---
+  rovo:skill:
+    - key: driftlens-skill
+      source:
+        dir: skills/driftlens
+      dependencies:
+        tools:
+          - sprint-drift-report
+          - stale-work-audit
+          - focus-overload-check
+          - ship-readiness-brief
+
+  # --- Read-only actions backing the MCP tools. All GET, no writes. ---
+  action:
+    - key: sprint-drift-report
+      name: Sprint drift report
+      function: sprint-drift-report
+      actionVerb: GET
+      description: |
+        Score the active Jira sprint 0-100 for drift: scope creep, pace gap,
+        unestimated work and churn. Returns the score, verdict and findings.
+      inputs:
+        boardId:
+          title: Board ID
+          type: number
+          required: false
+          description: "Jira Software board ID of the sprint to analyse. If omitted, the built-in Falcon Sprint 24 sample is analysed and labelled as sample data."
+    - key: stale-work-audit
+      name: Stale work audit
+      function: stale-work-audit
+      actionVerb: GET
+      description: |
+        List open Jira issues gone quiet (no update in >7 days, >14 very stale),
+        blocked issues oldest first, and unassigned work.
+      inputs:
+        staleDays:
+          title: Stale threshold (days)
+          type: number
+          required: false
+          description: "Days without an update before an issue counts as stale. Default 7."
+        boardId:
+          title: Board ID
+          type: number
+          required: false
+          description: "Jira Software board ID. If omitted, the built-in sample is analysed."
+    - key: focus-overload-check
+      name: Focus overload check
+      function: focus-overload-check
+      actionVerb: GET
+      description: |
+        Check who is overloaded: work-in-progress per assignee, projects split
+        across, and the bus factor of in-progress work.
+      inputs:
+        wipLimit:
+          title: WIP limit
+          type: number
+          required: false
+          description: "Max in-progress issues per person before flagging overload. Default 4."
+        boardId:
+          title: Board ID
+          type: number
+          required: false
+          description: "Jira Software board ID. If omitted, the built-in sample is analysed."
+    - key: ship-readiness-brief
+      name: Ship readiness brief
+      function: ship-readiness-brief
+      actionVerb: GET
+      description: |
+        One Markdown ship-readiness brief for the sprint: verdict, drift/stale/
+        focus summary and a top-5 action checklist.
+      inputs:
+        boardId:
+          title: Board ID
+          type: number
+          required: false
+          description: "Jira Software board ID. If omitted, the built-in sample is analysed."
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: sprint-drift-report
+      handler: index.sprintDriftReport
+    - key: stale-work-audit
+      handler: index.staleWorkAudit
+    - key: focus-overload-check
+      handler: index.focusOverloadCheck
+    - key: ship-readiness-brief
+      handler: index.shipReadinessBrief
+
+  # --- Jira UI: project page (sprint health dashboard) + issue panel. ---
+  jira:projectPage:
+    - key: driftlens-project-page
+      resource: project-page
+      resolver:
+        function: resolver
+      render: native
+      title: DriftLens — Sprint health
+  jira:issuePanel:
+    - key: driftlens-issue-panel
+      resource: issue-panel
+      resolver:
+        function: resolver
+      render: native
+      title: DriftLens
+
+resources:
+  - key: project-page
+    path: src/frontend/projectPage.tsx
+  - key: issue-panel
+    path: src/frontend/issuePanel.tsx
+
+permissions:
+  scopes:
+    - read:jira-work
+    - storage:app

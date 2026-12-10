@@ -1,0 +1,1 @@
+{"description":"DriftLens MCP server — Jira sprint drift, stale work and focus tools (Codegeist 2026)","main":"server.mjs","name":"driftlens-mcp","private":true,"scripts":{"http":"node server.mjs --http 8787","start":"node server.mjs"},"type":"module","version":"0.1.0"}

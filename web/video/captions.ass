@@ -1,0 +1,22 @@
+[Script Info]
+Title: DriftLens demo captions
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,44,&H00FFFFFF,&H000000FF,&H80000000,&H80000000,1,0,0,0,100,100,0,0,1,2,0,2,60,60,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:09.50,Default,,0,0,0,,DriftLens is a Forge app for Jira that answers one question:
+Dialogue: 0,0:00:09.50,0:00:18.16,Default,,0,0,0,,Is this sprint actually going to ship? Four MCP tools any agent can call.
+Dialogue: 0,0:00:18.51,0:00:26.50,Default,,0,0,0,,Falcon Sprint 24 scores 75 out of 100 — Watch, not On track.
+Dialogue: 0,0:00:26.50,0:00:34.19,Default,,0,0,0,,Scope grew 19%. Only 44% of points done vs 69% expected. Half the sprint churned.
+Dialogue: 0,0:00:34.54,0:00:43.00,Default,,0,0,0,,Two quiet issues — FAL-109 untouched for 16 days — plus two blocked, two unassigned.
+Dialogue: 0,0:00:43.00,0:00:51.38,Default,,0,0,0,,Maya holds all five in-progress issues across three projects. Bus factor is one.
+Dialogue: 0,0:00:51.73,0:01:00.00,Default,,0,0,0,,Every number comes from a real MCP tool call — here is stale_work_audit over JSON-RPC.
+Dialogue: 0,0:01:00.00,0:01:08.69,Default,,0,0,0,,The same four tools the Forge app exposes, plus a reusable skill file.
+Dialogue: 0,0:01:09.04,0:01:15.00,Default,,0,0,0,,Deterministic — no language model, no invented numbers, nothing written to Jira.
+Dialogue: 0,0:01:15.00,0:01:21.24,Default,,0,0,0,,Forge app, MCP server and demo are all in the repo. Thanks for watching.

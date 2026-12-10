@@ -1,0 +1,1 @@
+{"description":"DriftLens — Jira sprint drift, stale work & focus guard as MCP tools (Codegeist 2026)","name":"driftlens","private":true,"scripts":{"mcp":"node mcp-server/server.mjs","mcp:http":"node mcp-server/server.mjs --http 8787","test":"node --test tests/core.test.mjs tests/mcp.test.mjs tests/manifest.test.mjs"},"version":"0.1.0"}
